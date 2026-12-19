@@ -17,6 +17,7 @@
  */
 
 import { defineConfig } from 'vitepress'
+import configureMarkdown from './markdown.js'
 import nav from './nav.js'
 import sidebar from './sidebar.js'
 
@@ -28,7 +29,9 @@ export default defineConfig({
     ['link', { rel: 'icon', href: '/img/logo.png' }]
   ],
   markdown: {
-    math: true
+    lineNumbers: true,
+    math: true,
+    config: configureMarkdown
   },
   themeConfig: {
     logo: '/img/logo.png',

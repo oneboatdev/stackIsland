@@ -63,6 +63,25 @@
   width: 100% !important;
 }
 
+/* Markdown 表格铺满正文，超宽内容只在表格区域内滚动 */
+.vp-doc .table-wrapper {
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+.vp-doc .table-wrapper > table {
+  display: table;
+  width: 100%;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .vp-doc .table-wrapper :is(th, td) {
+    padding: 6px 4px;
+    line-height: 1.5;
+  }
+}
+
 /* 响应式布局 - 中等屏幕（>=960px） */
 @media (min-width: 960px) {
   /* 无侧边栏时的容器样式 */
