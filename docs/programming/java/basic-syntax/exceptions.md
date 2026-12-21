@@ -1,13 +1,12 @@
-#  异常
-## 什么是异常
-**异常**是指在程序运行过程中发生不正常事件，它会中断正常的指令流。例如：_打开不存在的文件、网络连接中断、数组下标越界、空指针访问等_。
+# 1. 异常
+## 1.1. 什么是异常
+**异常**是指在程序运行过程中发生不正常事件，它会中断正常的指令流。例如：*打开不存在的文件、网络连接中断、数组下标越界、空指针访问等*。
 
-Java中使用**异常**这种面相对象的方式来处理错误，通过异常机制，可以将业务逻辑和错误处理代码分离，使程序更健壮、更易维护。
+Java中使用**异常**这种面向对象的方式来处理错误，通过异常机制，可以将业务逻辑和错误处理代码分离，使程序更健壮、更易维护。
 
-## 异常的体系结构
+## 1.2. 异常的体系结构
 Java的所有的异常都继承自`java.lang.Throwable`类。
-
-![异常的体系结构](./assets/异常的体系结构.png)
+![](https://cdn.nlark.com/yuque/0/2026/png/34286438/1778068518041-0de5e919-2745-46f0-90eb-b7134d021acf.png)
 
 **Throwable**
 
@@ -22,7 +21,7 @@ Java的所有的异常都继承自`java.lang.Throwable`类。
 + 是程序无法处理的严重问题，表示运行应用程序的系统级错误
 + 通常由JVM产生和抛出，应用程序不应试图捕获和处理
 + 例子：
-    - `OutofMemoryError`：内存耗尽
+    - `OutOfMemoryError`：内存耗尽
     - `StackOverflowError`：栈溢出
     - `VirtualMachineError`：虚拟机错误
 + 特点：Unchecked Exception(非检查型异常)
@@ -32,20 +31,20 @@ Java的所有的异常都继承自`java.lang.Throwable`类。
 + 是程序本身可以处理的问题。
 + 主要分为两大类：**检查型异常**和**非检查型异常**
 
-## 检查型异常vs非检查型异常
-| 特性 | 检查型异常 | 非检查型异常 |
-| --- | --- | --- |
-| 继承关系 | 继承自`Exception`，但不包括`RuntimeException` | 继承自`RuntimeException`或`Error` |
-| 处理要求 | 必须被处理（捕获或声明抛出） | 不强制要求处理 |
-| 编译器检查 | 是 | 是 |
-| 常见异常 | IOException、SQLException、ClassNotFoundException | NullPointerException、ArrayIndexOutofBoundsException、IllegalArgumentException |
-| 设计理念 | 表示程序可预见、可恢复的问题 | 表示程序逻辑错误或系统级问题 |
+## 1.3. 检查型异常vs非检查型异常
+| 特性    | 检查型异常                                           | 非检查型异常                                                                       |
+| ----- | ----------------------------------------------- | ---------------------------------------------------------------------------- |
+| 继承关系  | 继承自`Exception`，但不包括`RuntimeException`           | 继承自`RuntimeException`或`Error`                                                |
+| 处理要求  | 必须被处理（捕获或声明抛出）                                  | 不强制要求处理                                                                      |
+| 编译器检查 | 是                                               | 否，不强制要求捕获或声明抛出。                                                              |
+| 常见异常  | IOException、SQLException、ClassNotFoundException | NullPointerException、ArrayIndexOutOfBoundsException、IllegalArgumentException |
+| 设计理念  | 表示程序可预见、可恢复的问题                                  | 表示程序逻辑错误或系统级问题                                                               |
 
 
-## 异常处理的关键字
+## 1.4. 异常处理的关键字
 Java通过五个关键字来实现异常处理：`try`，`catch`，`finally`，`throw`，`throws`。
 
-### try-catch-finaaly块
+### 1.4.1. try-catch-finally块
 Java中最核心的异常捕获和处理结构
 
 ```java
@@ -79,8 +78,8 @@ try {
 
 + `finally`块在`try`和`catch`中有`return`语句时依然会执行
 
-### throws关键字
-用于**方法签名**中，声明该方法可能抛出的检查型异常，将异常抛给方法的调用者处理。
+### 1.4.2. throws关键字
+用于方法声明中，声明该方法可能抛出的异常，将异常抛给方法的调用者处理。
 
 ```java
 public void readFile() throws IOException, SQLException {
@@ -91,7 +90,7 @@ public void readFile() throws IOException, SQLException {
 }
 ```
 
-### throw关键字
+### 1.4.3. throw关键字
 用于在方法体中内部**主动抛出一个异常对象**。
 
 ```java
@@ -104,7 +103,7 @@ public void setAge(int age) {
 }
 ```
 
-# 自定义异常
+# 2. 自定义异常
 通过继承`Exception`或`RuntimeException`可以创建一个自定义异常类。
 
 + 继承`Exception`->创建检查型异常
@@ -147,7 +146,7 @@ public void businessOperation(int value) throws MyCheckedException {
 }
 ```
 
-## try-with-resources(Java7+)
+## 2.1. try-with-resources(Java7+)
 Java7之后提供了一种自动资源关闭的语法糖，用于自动关闭实现了`AutoCloseable`接口的资源（如`InputStream`、`Connection`等）
 
 + 传统方式（比较繁琐）
@@ -195,13 +194,13 @@ try (FileInputStream input = new FileInputStream("source.txt");
 }
 ```
 
-# 断言(Assertions)
-## 什么是断言
+# 3. 断言(Assertions)
+## 3.1. 什么是断言
 + 断言是Java中提供的一种调试工具，用于在开发和测试阶段验证程序的内部逻辑
 + 断言失败会抛出`AssertionError`
 + 默认情况下断言是禁用的
 
-## 语法格式
+## 3.2. 语法格式
 ```java
 // 第一种形式：简单布尔表达式
 assert condition;
@@ -210,7 +209,7 @@ assert condition;
 assert condition : expression;
 ```
 
-## 使用示例
+## 3.3. 使用示例
 ```java
 public class AssertionExample{
     public void withdrawa(double amount){
@@ -233,7 +232,7 @@ public class AssertionExample{
 }
 ```
 
-## 启用和禁用断言
+## 3.4. 启用和禁用断言
 ```bash
 # 启用所有断言
 java -ea MyClass
@@ -252,7 +251,7 @@ java -ea:com.mycompany... MyClass
 java -esa MyClass
 ```
 
-## 断言的使用场景
+## 3.5. 断言的使用场景
 **适合使用断言的情况：**
 
 + 检查内部不变性（invariants）
@@ -267,11 +266,12 @@ java -esa MyClass
 + 会改变程序状态的操作
 + 错误恢复（断言失败程序终止）
 
-# 断言vs异常
-| 特性 | 断言 | 异常 |
-| --- | --- | --- |
-| 目的 | 调试和测试 | 错误处理 |
-| 默认状态 | 禁用 | 始终启用 |
-| 性能影响 | 生产环境无影响 | 始终有影响 |
-| 使用场景 | 内部逻辑验证 | 外部条件检查 |
+# 4. 断言vs异常
+| 特性   | 断言                   | 异常     |
+| ---- | -------------------- | ------ |
+| 目的   | 调试和测试                | 错误处理   |
+| 默认状态 | 禁用                   | 始终启用   |
+| 性能影响 | 禁用时不执行断言检查；启用时存在检查开销 | 始终有影响  |
+| 使用场景 | 内部逻辑验证               | 外部条件检查 |
+
 
